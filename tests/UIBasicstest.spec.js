@@ -71,3 +71,4 @@ test.only('Child window handling', async ({browser})=>{
     await page.pause();
     console.log(await page.locator("#username").inputValue());
 });
+

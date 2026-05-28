@@ -31,7 +31,8 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     headless : false,
-    trace: 'on-first-retry',
+    screenshot : 'on',
+    trace: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */

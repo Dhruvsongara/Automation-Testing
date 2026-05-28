@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://www.rahulshettyacademy.com/client/#/auth/login');
+  await page.getByRole('textbox', { name: 'email@example.com' }).click();
+  await page.getByRole('textbox', { name: 'email@example.com' }).fill('anshika@gmail.com');
+  await page.getByRole('textbox', { name: 'enter your passsword' }).click();
+  await page.getByRole('textbox', { name: 'enter your passsword' }).fill('Iamking@000');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await expect(page.getByText('ADIDAS ORIGINAL')).toBeVisible();
+  await page.getByRole('button', { name: ' Add To Cart' }).nth(1).click();
+  await page.getByRole('button', { name: '   Cart' }).click();
+  await expect(page.locator('app-profile')).toContainText('ZARA COAT 3');
+  await page.getByRole('button', { name: 'Checkout❯' }).click();
+  await expect(page.getByText('ZARA COAT')).toBeVisible();
+  await page.getByRole('textbox', { name: 'Select Country' }).click();
+  await page.getByRole('textbox', { name: 'Select Country' }).pressSequentially('ind',{delay:100});
+  await page.getByRole('button', { name: ' India' }).click();
+  await page.getByRole('combobox').nth(1).selectOption('29');
+  await page.getByRole('textbox').nth(1).click();
+  await page.getByRole('textbox').nth(1).fill('523');
+  await page.getByRole('textbox').nth(2).click();
+  await page.getByRole('textbox').nth(2).fill('Rajesh');
+  await page.getByText('Place Order').click();
+  await expect(page.locator('h1')).toContainText('Thankyou for the order.');
+//   await expect(page.locator('#htmlData')).toContainText('| 6a1040aa17ee3e78ba913313 |');
+  await page.getByRole('button', { name: '   Cart' }).click();
+  await page.getByRole('button', { name: '   ORDERS' }).click();
+//   await expect(page.locator('tbody')).toContainText('6a1040aa17ee3e78ba913313');
+  await page.getByRole('button', { name: 'View' }).first().click();
+  await expect(page.locator('app-order-details')).toContainText('order summary');
+  await expect(page.locator('app-order-details')).toContainText('anshika@gmail.com');
+});
